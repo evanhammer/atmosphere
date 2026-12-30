@@ -21,18 +21,16 @@ case ":$PATH:" in
 esac
 
 # Initialize NVM before Antigen/OhMyZsh to ensure correct Node/npm is found
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+if ! (( $+functions[nvm] )); then
+  export NVM_DIR="$HOME/.nvm"
+  [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
+fi
 
 ZSH_DISABLE_COMPFIX=true # to avoid permissioning conflict with Homebrew
 # Path to your oh-my-zsh installation.
 export ZSH="/Users/evanhammer/.oh-my-zsh"
 
 ZSH_THEME="spaceship"
-
-# env
-export LINEAR_API_KEY=$(security find-generic-password -a "$USER" -s LINEAR_API_KEY -w)
-export SENTRY_AUTH_TOKEN=$(security find-generic-password -a "$USER" -s SENTRY_AUTH_TOKEN -w)
 
 # Spaceship theme configuration
 SPACESHIP_PROMPT_ADD_NEWLINE=false
