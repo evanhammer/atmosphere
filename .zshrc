@@ -110,6 +110,10 @@ source $ZSH/oh-my-zsh.sh
 # This means each terminal window will maintain its own independent command history
 unsetopt share_history
 
+# Pass a glob that matches nothing through unchanged, as bash does. Otherwise an
+# unquoted `grep --include=*.ts` fails before it searches.
+setopt no_nomatch
+
 # Increase file descriptor limit for development tools
 # This is particularly useful for Node.js applications and development servers
 ulimit -n 10000
@@ -183,3 +187,11 @@ gwc(){
     echo "No worktree matching '$1'"
   fi
 }
+
+export AGENT_BROWSER_IDLE_TIMEOUT_MS=1800000
+
+# Resend CLI
+export PATH="$HOME/.resend/bin:$PATH"
+
+# sentry
+fpath=("/Users/evanhammer/.local/share/zsh/site-functions" $fpath); if [[ -o interactive ]]; then if ! (( $+functions[compdef] )); then autoload -Uz compinit; compinit; fi; autoload -Uz _sentry; compdef _sentry sentry; fi
