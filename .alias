@@ -95,11 +95,13 @@ cl() {
 }
 
 ship() {
-  if [[ $# -ne 1 || ! "$1" =~ '^[A-Za-z]+-[0-9]+$' ]]; then
-    echo "usage: ship <linear-issue-id>" >&2
+  local match mbegin mend MATCH MBEGIN MEND
+  if [[ $# -ne 1 || ! "$1" =~ '^(https://linear\.app/[^/]+/issue/)?([A-Za-z]+-[0-9]+)([/?#].*)?$' ]]; then
+    echo "usage: ship <linear-issue-id-or-url>" >&2
     return 2
   fi
 
+  local issue_id="${match[2]}"
   local token response
   token="$(security find-generic-password -s covoy-cloud-token -w)" || return
   # The token goes through a file descriptor so it never shows up in `ps`.
@@ -108,6 +110,6 @@ ship() {
     -H @<(print -r -- "Authorization: Bearer $token") \
     -H "anthropic-version: 2026-10-21" \
     -H "Content-Type: application/json" \
-    -d "{\"text\": \"$1\"}")" || { print -r -- "$response" >&2; return 1; }
+    -d "{\"text\": \"$issue_id\"}")" || { print -r -- "$response" >&2; return 1; }
   print -r -- "$response" | jq -r '.claude_code_session_url'
 }
