@@ -5,14 +5,16 @@ alias a="ack"
 alias v="code"
 alias vi="code"
 alias l="less"
-alias c="codex"
-alias ca="codex agents"
-alias cl="claude"
+alias c="claude"
+alias ca="claude agents"
 alias cfl="claude --bg --model claude-fable-5 --effort low"
 alias cfm="claude --bg --model claude-fable-5 --effort medium"
 alias cfh="claude --bg --model claude-fable-5 --effort high"
 alias coh="claude --bg --model claude-opus-4-8 --effort high"
+alias co="codex"
+alias coa="codex agents"
 alias cu="cursor ."
+alias cr="cursor . --classic"
 alias ll="ls -lhG"
 alias la="ls -lhaG"
 alias ls="ls -GF"
@@ -79,4 +81,15 @@ cw() {
 
   cd "$worktree" || return
   codex
+}
+
+cl() {
+  local out id
+  out="$(claude --bg "$@")" || { print -r -- "$out"; return 1; }
+  id="$(print -r -- "$out" | sed -nE 's/^backgrounded · ([0-9a-f]+).*/\1/p')"
+  if [[ -z "$id" ]]; then
+    print -r -- "$out"
+    return 1
+  fi
+  claude attach "$id"
 }
