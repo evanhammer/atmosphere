@@ -312,11 +312,60 @@
     "when": "cursor.agentIdeUnification.featureGate && !isGlass && workbenchState != 'empty'",
   },
   {
+    "key": "alt+a",
+    "command": "pr.markFileAsViewed",
+  },
+  {
+    "key": "shift+alt+a",
+    "command": "pr.unmarkFileAsViewed",
+  },
+  {
+    "key": "alt+a",
+    "command": "-editor.action.accessibilityHelpConfigureAssignedKeybindings",
+    "when": "accessibilityHelpIsShown && accessibleViewHasAssignedKeybindings",
+  },
+  {
+    "key": "shift+alt+a",
+    "command": "-editor.action.blockComment",
+    "when": "editorTextFocus && !editorReadonly",
+  },
+  {
     "key": "alt+j",
-    "command": "pr.goToNextDiffInPr",
+    "command": "workbench.action.compareEditor.nextChange",
+    "when": "textCompareEditorVisible",
+  },
+  {
+    "key": "alt+f5",
+    "command": "-workbench.action.compareEditor.nextChange",
+    "when": "textCompareEditorVisible",
   },
   {
     "key": "alt+k",
-    "command": "pr.goToPreviousDiffInPr",
+    "command": "workbench.action.compareEditor.previousChange",
+    "when": "textCompareEditorVisible",
+  },
+  {
+    "key": "shift+alt+f5",
+    "command": "-workbench.action.compareEditor.previousChange",
+    "when": "textCompareEditorVisible",
+  },
+  {
+    "key": "ctrl+w",
+    "command": "-extension.vim_ctrl+w",
+    "when": "editorTextFocus && vim.active && vim.use<C-w> && !inDebugRepl",
+  },
+  {
+    "key": "ctrl+cmd+e",
+    "command": "workbench.files.action.showActiveFileInExplorer",
+    "when": "!isSessionsWindow",
+  },
+  {
+    "key": "shift+cmd+d",
+    "command": "gitlens.openWorkingFile",
+  },
+  {
+    "key": "shift+cmd+d",
+    "command": "-workbench.view.debug",
+    "when": "viewContainer.workbench.view.debug.enabled && !layoutMode",
   },
 ]

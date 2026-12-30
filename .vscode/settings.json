@@ -16,6 +16,7 @@
   "workbench.editorAssociations": {
     "*.mdc": "default",
   },
+  "workbench.secondarySideBar.defaultVisibility": "hidden",
   "editor.formatOnType": true,
   "editor.wordWrap": "bounded",
   "editor.wordWrapColumn": 100,
@@ -47,8 +48,13 @@
     },
   },
   "diffEditor.ignoreTrimWhitespace": false,
-  "workbench.colorTheme": "Deepdark Material Theme | Full Black Version",
   "workbench.preferredHighContrastColorTheme": "Deepdark Material Theme | Full Black Version",
+  "workbench.colorCustomizations": {
+    "[Deepdark Material Theme | Default Version]": {
+      "diffEditor.insertedLineBackground": "#2E4A3A55",
+      "diffEditor.insertedTextBackground": "#3B6B4A55",
+    },
+  },
   "eslint.lintTask.enable": true,
   "dart.flutterSdkPath": "/Users/evanhammer/Downloads/flutter",
   "eslint.useFlatConfig": true,
@@ -92,7 +98,7 @@
   "git.showCursorWorktrees": true,
   "cursor.worktreeCleanupIntervalHours": 72,
   "cursor.worktreeMaxCount": 10,
-  "diffEditor.renderSideBySide": false,
+  "diffEditor.renderSideBySide": true,
   "terminal.integrated.enableVisualBell": true,
   "accessibility.signals.lineHasBreakpoint": { "sound": "off" },
   "accessibility.signals.lineHasError": { "sound": "off" },
@@ -125,4 +131,15 @@
   "gitlens.gitkraken.mcp.autoEnabled": false,
   "window.autoDetectColorScheme": false,
   "githubPullRequests.fileListLayout": "tree",
+  "githubPullRequests.pullBranch": "never",
+  "window.newWindowDimensions": "fullscreen",
+  "explorer.sortOrder": "mixed",
+  "workbench.colorTheme": "Deepdark Material Theme | Full Black Version",
+  "scm.defaultViewMode": "tree",
+  "window.density.layout": "compact",
+  "editor.unicodeHighlight.allowedCharacters": {
+    "’": true,
+  },
+  "workbench.startupEditor": "none",
+  "markdown-mermaid.interactiveEditing.enabled": true,
 }
